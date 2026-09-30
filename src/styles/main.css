@@ -261,13 +261,23 @@ b {
 }
 
 .wordmark {
+  align-items: center;
   color: var(--text);
+  display: inline-flex;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 500;
+  gap: 0.6rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+/* The eye mark sits in front of the wordmark. */
+.wm-mark {
+  display: block;
+  height: 28px;
+  width: auto;
 }
 
 .wordmark:hover {
