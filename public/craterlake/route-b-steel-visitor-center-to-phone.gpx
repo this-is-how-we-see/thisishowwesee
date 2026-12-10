@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="route script" xmlns="http://www.topografix.com/GPX/1/1">
+  <wpt lat="42.896773" lon="-122.134126"><ele>1973</ele><name>Steel Visitor Center (start)</name></wpt>
+  <wpt lat="42.899739" lon="-122.111272"><ele>2356</ele><name>Phone pin</name></wpt>
+  <wpt lat="42.890427" lon="-122.130463"><ele>1984</ele><name>Steep: 35 deg</name></wpt>
+  <wpt lat="42.891333" lon="-122.128021"><ele>2080</ele><name>Steep: 31 deg</name></wpt>
+  <wpt lat="42.890880" lon="-122.126800"><ele>2130</ele><name>Steep: 34 deg</name></wpt>
+  <wpt lat="42.899947" lon="-122.111537"><ele>2356</ele><name>Steep: 39 deg</name></wpt>
+  <trk><name>Route B: Steel Visitor Center to phone pin (computed, not a checked route)</name><trkseg>
+    <trkpt lat="42.896773" lon="-122.134126"><ele>1973</ele></trkpt>
+    <trkpt lat="42.896320" lon="-122.134126"><ele>1972</ele></trkpt>
+    <trkpt lat="42.895867" lon="-122.134126"><ele>1970</ele></trkpt>
+    <trkpt lat="42.895413" lon="-122.134126"><ele>1968</ele></trkpt>
+    <trkpt lat="42.894960" lon="-122.133516"><ele>1965</ele></trkpt>
+    <trkpt lat="42.894507" lon="-122.133516"><ele>1963</ele></trkpt>
+    <trkpt lat="42.894053" lon="-122.132905"><ele>1963</ele></trkpt>
+    <trkpt lat="42.893600" lon="-122.132295"><ele>1962</ele></trkpt>
+    <trkpt lat="42.893147" lon="-122.132295"><ele>1961</ele></trkpt>
+    <trkpt lat="42.892693" lon="-122.132295"><ele>1960</ele></trkpt>
+    <trkpt lat="42.892240" lon="-122.131684"><ele>1956</ele></trkpt>
+    <trkpt lat="42.891787" lon="-122.131074"><ele>1954</ele></trkpt>
+    <trkpt lat="42.891333" lon="-122.131074"><ele>1954</ele></trkpt>
+    <trkpt lat="42.890880" lon="-122.131074"><ele>1954</ele></trkpt>
+    <trkpt lat="42.890427" lon="-122.130463"><ele>1984</ele></trkpt>
+    <trkpt lat="42.889973" lon="-122.129853"><ele>2008</ele></trkpt>
+    <trkpt lat="42.890427" lon="-122.129242"><ele>2025</ele></trkpt>
+    <trkpt lat="42.890880" lon="-122.128632"><ele>2044</ele></trkpt>
+    <trkpt lat="42.891333" lon="-122.128632"><ele>2053</ele></trkpt>
+    <trkpt lat="42.891787" lon="-122.128632"><ele>2065</ele></trkpt>
+    <trkpt lat="42.891333" lon="-122.128021"><ele>2080</ele></trkpt>
+    <trkpt lat="42.891787" lon="-122.128021"><ele>2090</ele></trkpt>
+    <trkpt lat="42.891333" lon="-122.127411"><ele>2108</ele></trkpt>
+    <trkpt lat="42.890880" lon="-122.126800"><ele>2130</ele></trkpt>
+    <trkpt lat="42.890427" lon="-122.126189"><ele>2147</ele></trkpt>
+    <trkpt lat="42.890880" lon="-122.125579"><ele>2162</ele></trkpt>
+    <trkpt lat="42.891333" lon="-122.124968"><ele>2175</ele></trkpt>
+    <trkpt lat="42.891787" lon="-122.124358"><ele>2188</ele></trkpt>
+    <trkpt lat="42.891787" lon="-122.123747"><ele>2194</ele></trkpt>
+    <trkpt lat="42.891787" lon="-122.123137"><ele>2202</ele></trkpt>
+    <trkpt lat="42.891787" lon="-122.122526"><ele>2209</ele></trkpt>
+    <trkpt lat="42.892240" lon="-122.121916"><ele>2222</ele></trkpt>
+    <trkpt lat="42.892693" lon="-122.121305"><ele>2217</ele></trkpt>
+    <trkpt lat="42.893147" lon="-122.120695"><ele>2217</ele></trkpt>
+    <trkpt lat="42.893600" lon="-122.120084"><ele>2216</ele></trkpt>
+    <trkpt lat="42.894053" lon="-122.119474"><ele>2228</ele></trkpt>
+    <trkpt lat="42.894507" lon="-122.118863"><ele>2243</ele></trkpt>
+    <trkpt lat="42.894960" lon="-122.118253"><ele>2253</ele></trkpt>
+    <trkpt lat="42.895413" lon="-122.117642"><ele>2258</ele></trkpt>
+    <trkpt lat="42.895867" lon="-122.117032"><ele>2264</ele></trkpt>
+    <trkpt lat="42.896320" lon="-122.116421"><ele>2269</ele></trkpt>
+    <trkpt lat="42.896773" lon="-122.115811"><ele>2280</ele></trkpt>
+    <trkpt lat="42.897227" lon="-122.115200"><ele>2290</ele></trkpt>
+    <trkpt lat="42.897680" lon="-122.114589"><ele>2304</ele></trkpt>
+    <trkpt lat="42.898133" lon="-122.113979"><ele>2316</ele></trkpt>
+    <trkpt lat="42.898587" lon="-122.113368"><ele>2330</ele></trkpt>
+    <trkpt lat="42.899040" lon="-122.112758"><ele>2344</ele></trkpt>
+    <trkpt lat="42.899493" lon="-122.112147"><ele>2361</ele></trkpt>
+    <trkpt lat="42.899947" lon="-122.111537"><ele>2356</ele></trkpt>
+  </trkseg></trk>
+</gpx>
