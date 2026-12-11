@@ -1,0 +1,380 @@
+---
+import Layout from "../layouts/Layout.astro";
+import data from "../data/ski-swap-2026.json";
+
+// Everything on this page comes from src/data/ski-swap-2026.json. To change a
+// price, change it there; nothing here repeats a number.
+//
+// This page is deliberately not in the nav or in sitemap.xml.ts.
+
+type Item = (typeof data.items)[number];
+
+const money = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
+const signedMoney = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+  signDisplay: "exceptZero",
+});
+
+const dash = "—";
+const fmt = (value: number | null) => (value == null ? dash : money.format(value));
+
+// Totals skip blanks, and say how many items went into each one.
+function total(key: "listed" | "msrp" | "likely") {
+  const values = data.items.map((item) => item[key]).filter((v): v is number => v != null);
+  return { sum: values.reduce((a, b) => a + b, 0), count: values.length };
+}
+const totals = {
+  listed: total("listed"),
+  msrp: total("msrp"),
+  likely: total("likely"),
+};
+
+// Listed vs likely: below likely is a good deal, more than $100 above is
+// priced high, anything in between is about right.
+function verdict(diff: number | null) {
+  if (diff == null) return null;
+  if (diff < 0) return { tone: "good", label: "Good deal" };
+  if (diff > 100) return { tone: "high", label: "Priced high" };
+  return { tone: "fair", label: "About right" };
+}
+
+// items.json paths are relative to its own folder ("photos/x.jpg"); the
+// photos are served from public/ski-swap-2026/. An item can have no photo
+// (photo: null); its card keeps the same frame with a "No photo" label.
+const photoSrc = (item: Item) => item.photo?.replace(/^photos\//, "/ski-swap-2026/") ?? null;
+
+// The as-of date is a calendar date, so format it in UTC to keep it from
+// sliding back a day west of Greenwich.
+const asOf = new Date(`${data.as_of}T00:00:00Z`).toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+const count = data.items.length;
+
+// Default order: best deal first, by listed minus likely, lowest first. Items
+// with no listed price go last. Ties keep their items.json order (sort is
+// stable). The "Price: high to low" button re-sorts in the browser, from the
+// data attributes on each card.
+const items = [...data.items].sort((a, b) => {
+  const da = a.listed_minus_likely;
+  const db = b.listed_minus_likely;
+  if (da === db) return 0;
+  if (da == null) return 1;
+  if (db == null) return -1;
+  return da - db;
+});
+---
+
+<Layout
+  title={data.title}
+  description={`Listed price, MSRP and a likely used price for ${count} items at the ${data.title.split(" — ")[0]}.`}
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">As of <time datetime={data.as_of}>{asOf}</time></p>
+      <h1>{data.title}</h1>
+      <p>{data.disclaimer}</p>
+      <p class="swap-totals">
+        Totals for {count} items: listed {money.format(totals.listed.sum)} ({totals.listed.count} items),
+        MSRP {money.format(totals.msrp.sum)} ({totals.msrp.count} items), likely
+        {money.format(totals.likely.sum)} ({totals.likely.count} items). Blank values are skipped.
+      </p>
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="container">
+      {/* Hidden until the script runs, so it never shows as a dead control. */}
+      <div class="swap-sort" role="group" aria-label="Sort items" hidden>
+        <button type="button" class="button small" data-sort="deal" aria-pressed="true">
+          Best deal first
+        </button>
+        <button type="button" class="button small" data-sort="price" aria-pressed="false">
+          Price: high to low
+        </button>
+      </div>
+
+      <ul class="swap-grid">
+        {
+          items.map((item, index) => {
+            const v = verdict(item.listed_minus_likely);
+            const src = photoSrc(item);
+            return (
+              <li
+                class="swap-card"
+                id={item.slug}
+                data-index={index}
+                data-diff={item.listed_minus_likely ?? ""}
+                data-listed={item.listed ?? ""}
+              >
+                <div class="swap-photo">
+                  {src ? (
+                    <img src={src} alt={`${item.make} ${item.model}`} loading="lazy" decoding="async" />
+                  ) : (
+                    <p class="swap-nophoto">No photo</p>
+                  )}
+                </div>
+                <div class="swap-body">
+                  <h2>
+                    {item.make} {item.model}
+                  </h2>
+                  <p class="swap-kind">
+                    {item.type}
+                    {item.size !== dash && <> &middot; {item.size}</>}
+                  </p>
+
+                  <dl class="swap-facts">
+                    <dt>Year</dt>
+                    <dd>{item.year}</dd>
+                    <dt>Listed price</dt>
+                    <dd>{item.listed == null ? "No tag" : money.format(item.listed)}</dd>
+                    <dt>MSRP (new)</dt>
+                    <dd>{fmt(item.msrp)}</dd>
+                    <dt>Likely price (moderate condition)</dt>
+                    <dd>{fmt(item.likely)}</dd>
+                    <dt>Listed vs likely</dt>
+                    <dd class:list={["swap-diff", v && `is-${v.tone}`]}>
+                      {item.listed_minus_likely == null ? dash : signedMoney.format(item.listed_minus_likely)}
+                      {v && <span class="swap-verdict">{v.label}</span>}
+                    </dd>
+                  </dl>
+
+                  <dl class="swap-extra">
+                    <dt>Bindings / extras</dt>
+                    <dd>{item.bindings}</dd>
+                    <dt>Swap tag #</dt>
+                    <dd>{item.tag}</dd>
+                  </dl>
+
+                  <p class="swap-notes">{item.notes}</p>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const grid = document.querySelector<HTMLUListElement>(".swap-grid");
+  const bar = document.querySelector<HTMLElement>(".swap-sort");
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".swap-sort button")];
+
+  // A blank data attribute means no value; those cards always go last.
+  const num = (el: HTMLElement, key: string) => {
+    const raw = el.dataset[key];
+    return raw === undefined || raw === "" ? null : Number(raw);
+  };
+
+  const orders: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    // The build already rendered this order; data-index restores it.
+    deal: (a, b) => num(a, "index")! - num(b, "index")!,
+    price: (a, b) => {
+      const pa = num(a, "listed");
+      const pb = num(b, "listed");
+      if (pa === pb) return num(a, "index")! - num(b, "index")!;
+      if (pa === null) return 1;
+      if (pb === null) return -1;
+      return pb - pa;
+    },
+  };
+
+  if (grid && bar) {
+    bar.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const compare = orders[button.dataset.sort ?? "deal"];
+        const cards = [...grid.querySelectorAll<HTMLElement>(":scope > .swap-card")];
+        cards.sort(compare).forEach((card) => grid.append(card));
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+      });
+    }
+  }
+</script>
+
+<style>
+  .swap-sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .swap-sort[hidden] {
+    display: none;
+  }
+
+  /* The pressed button takes the site's .special look. */
+  .swap-sort .button[aria-pressed="true"] {
+    background: var(--spectral);
+    border-color: transparent;
+    color: #07090c;
+    font-weight: 600;
+  }
+
+  /* Page-only status colors. The site palette has no green or red, and these
+     are the only place it needs them. */
+  .swap-grid {
+    --good: #4ade80;
+    --high: #f87171;
+
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 720px) {
+    .swap-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .swap-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .swap-totals {
+    border-top: 1px solid var(--line);
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .swap-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Ski photos are tall and thin, gear photos are not. One fixed frame keeps
+     every card the same height, and contain shows the whole item.
+     The ratio sits on the img itself: on the wrapper, a tall photo's own
+     height wins and stretches the frame. */
+  .swap-photo {
+    background: var(--bg-elev-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .swap-photo img {
+    aspect-ratio: 3 / 4;
+    display: block;
+    height: auto;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  /* Same 3:4 frame as a photo, so a card with no photo lines up with the rest. */
+  .swap-nophoto {
+    align-items: center;
+    aspect-ratio: 3 / 4;
+    color: var(--text-faint);
+    display: flex;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    justify-content: center;
+    letter-spacing: 0.14em;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .swap-body {
+    padding: 1.25rem;
+  }
+
+  .swap-body h2 {
+    font-size: 1.35rem;
+    margin: 0;
+  }
+
+  .swap-kind {
+    color: var(--text-dim);
+    margin: 0.25rem 0 1rem;
+  }
+
+  .swap-facts,
+  .swap-extra {
+    display: grid;
+    gap: 0.35rem 1rem;
+    grid-template-columns: auto 1fr;
+    margin: 0 0 1rem;
+  }
+
+  /* Facts: the label wraps, the value never does, so "2017–18" and "$1,200"
+     stay whole in a narrow three-column card. */
+  .swap-facts {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .swap-facts dd {
+    white-space: nowrap;
+  }
+
+  /* Extras: the reverse. Short labels, long free-text values. */
+  .swap-extra dt {
+    white-space: nowrap;
+  }
+
+  .swap-facts dt,
+  .swap-extra dt {
+    color: var(--text-faint);
+  }
+
+  .swap-facts dd,
+  .swap-extra dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .swap-extra {
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    padding-top: 1rem;
+  }
+
+  .swap-diff {
+    font-weight: 500;
+  }
+
+  .swap-diff.is-good {
+    color: var(--good);
+  }
+
+  .swap-diff.is-high {
+    color: var(--high);
+  }
+
+  .swap-verdict {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .swap-notes {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+</style>
