@@ -138,14 +138,14 @@
       "year": "~2014–18",
       "listed": 150,
       "msrp": 369,
-      "likely": 140,
+      "likely": 100,
       "type": "Beacon",
       "size": "—",
       "bindings": "Box, manual, case",
       "tag": "1781",
-      "notes": "Older 3-antenna beacon; confirm it powers on, passes self-test, battery door intact.",
+      "notes": "Recall: in May 2018 Ortovox recalled every 3+ on software 2.1 (transmit can drop out). The version shows at power-on, after the serial number; 2.1 must not be used until updated to 2.2 or later. Discontinued; used units sell for about $100. Also confirm the self-test passes and the battery door is intact.",
       "photo": "photos/ortovox-3-plus-beacon.jpg",
-      "listed_minus_likely": 10
+      "listed_minus_likely": 50
     },
     {
       "slug": "la-sportiva-vega",
