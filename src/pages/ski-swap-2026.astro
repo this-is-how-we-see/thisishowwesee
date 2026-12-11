@@ -37,13 +37,14 @@ const totals = {
   likely: total("likely"),
 };
 
-// Listed vs likely: below likely is a good deal, more than $100 above is
-// priced high, anything in between is about right.
+// Listed vs likely: below likely is a good deal (green). Anything else is red:
+// up to $100 over is "About right", more than $100 over is "Priced high".
+// The label tells the two red cases apart, so color is never the only signal.
 function verdict(diff: number | null) {
   if (diff == null) return null;
   if (diff < 0) return { tone: "good", label: "Good deal" };
   if (diff > 100) return { tone: "high", label: "Priced high" };
-  return { tone: "fair", label: "About right" };
+  return { tone: "high", label: "About right" };
 }
 
 // items.json paths are relative to its own folder ("photos/x.jpg"); the
