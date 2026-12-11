@@ -248,16 +248,16 @@
       "make": "Black Diamond",
       "model": "Climbing skins",
       "year": "unknown",
-      "listed": null,
+      "listed": 40,
       "msrp": 190,
       "likely": 80,
       "type": "Skins",
       "size": "unknown",
       "bindings": "Note says 'Uncut!'",
       "tag": "unreadable",
-      "notes": "Tag too blurry to read price or model.",
+      "notes": "Listed price $40. Tag too blurry to read the model.",
       "photo": "photos/black-diamond-skins.jpg",
-      "listed_minus_likely": null
+      "listed_minus_likely": -40
     },
     {
       "slug": "ortovox-powder-rider-16",

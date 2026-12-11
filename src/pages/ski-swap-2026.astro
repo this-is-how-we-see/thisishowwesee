@@ -5,7 +5,9 @@ import data from "../data/ski-swap-2026.json";
 // Everything on this page comes from src/data/ski-swap-2026.json. To change a
 // price, change it there; nothing here repeats a number.
 //
-// This page is deliberately not in the nav or in sitemap.xml.ts.
+// This page is deliberately not in the nav or in sitemap.xml.ts, and it is
+// noindex: it is shared by link only. Do not add it to robots.txt as a
+// Disallow, because a crawler that cannot fetch the page never sees noindex.
 
 type Item = (typeof data.items)[number];
 
@@ -76,6 +78,7 @@ const items = [...data.items].sort((a, b) => {
 
 <Layout
   title={data.title}
+  noindex
   description={`Listed price, MSRP and a likely used price for ${count} items at the ${data.title.split(" — ")[0]}.`}
 >
   <header class="page-head">
