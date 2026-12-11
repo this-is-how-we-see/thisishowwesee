@@ -47,12 +47,20 @@ footer{color:#9a9aa2;font-size:14px;margin-top:36px}
 .offline button{font:inherit;font-weight:600;min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid #1f5fbf;background:#1f5fbf;color:#fff;cursor:pointer}
 .offline button[disabled]{opacity:.6;cursor:default}
 .offline span{font-size:.95rem}
+.offline.old span{color:#ffb86b;font-weight:600}
 
 main{max-width:1080px}
 .grid{display:grid;grid-template-columns:1fr;gap:18px;margin:20px 0}
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
-.peak{display:block;background:#1c1c22;border-radius:14px;padding:14px;color:#eee;text-decoration:none}
-.peak:hover,.peak:focus-visible{outline:2px solid #7fd4ff}
+.peak{background:#1c1c22;border-radius:14px;padding:14px;color:#eee;display:flex;flex-direction:column}
+.peak .go{display:block;text-decoration:none;border-radius:10px}
+.peak .go:hover h2,.peak .go:focus-visible h2{text-decoration:underline}
+.peak .short{font-weight:600;margin-top:10px}
+.hs{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin:8px 0;padding:0}
+.hs div{background:#26262e;border-radius:10px;padding:8px 10px}
+.hs dt{font-size:13px;color:#c8c8cc}
+.hs dd{margin:2px 0 0;font-size:19px;font-weight:700}
+.peak .offline{margin:auto 0 0;padding-top:12px}
 .peak img{aspect-ratio:16/10;object-fit:cover}
 .peak h2{margin:12px 0 2px;color:#7fd4ff}
 .peak p{margin:4px 0}
@@ -63,39 +71,75 @@ main{max-width:1080px}
 <body>
 <main>
 <h1>Ski routes: Crater Lake and the peaks near it</h1>
-<p class="lead">Each page has the routes from winter parking to one goal, with maps, GPX files, travel times, steep spots and what the trip reports say. Save the pages on your phone before you leave coverage.</p>
-<div class="offline" data-lists="/skiroutes/offline.json /skiroutes/offline-craterlake.json /bailey/offline.json /thielsen/offline.json /unionpeak/offline.json /mcloughlin/offline.json"><button type="button">Save all 5 pages for offline use</button><span role="status"></span></div>
+<p class="lead">Each page has the routes from winter parking to one goal, with maps, GPX files, travel times, steep spots and what the trip reports say. Save the page for your trip on your phone before you leave coverage.</p>
 <div class="grid">
-<a class="peak" href="/craterlake">
+<article class="peak">
+<a class="go" href="/craterlake">
 <img src="/craterlake/0-all-routes.jpg" width="1290" height="1793" loading="lazy" alt="Overview map for Crater Lake: Eagle Crags">
 <h2>Crater Lake: Eagle Crags</h2>
+</a>
 <p class="goal">A spot near Eagle Crags, 7,730 ft</p>
-<p>6 routes. 4 start at Rim Village and 2 start at Park Headquarters.</p>
-</a><a class="peak" href="/bailey">
-<img src="/bailey/all-routes.jpg" width="1291" height="1983" loading="lazy" alt="Overview map for Mount Bailey">
+<p class="short">Shortest route: Route F, Rim Village, through the trees</p>
+<dl class="hs"><div><dt>Round trip</dt><dd>3.8 mi</dd></div><div><dt>Total ascent</dt><dd>1,080 ft</dd></div><div><dt>Estimated time, car to car</dt><dd>4 h 23 min</dd></div></dl>
+<p class="best">Best score: Route B, From Steel Visitor Center. 3.9 mi, 1,390 ft, 4 h 05 min.</p><p class="best">6 routes, 3.8 mi to 6.7 mi round trip. Page built Dec 10, 2026.</p>
+<div class="offline" data-key="craterlake" data-built="2026-12-11T04:03:50Z" data-lists="/skiroutes/offline.json /skiroutes/offline-craterlake.json"><button type="button">Save for offline use, 11 MB</button><span role="status"></span></div>
+</article><article class="peak">
+<a class="go" href="/bailey">
+<img src="/bailey/all-routes.jpg" width="1291" height="2043" loading="lazy" alt="Overview map for Mount Bailey">
 <h2>Mount Bailey</h2>
+</a>
 <p class="goal">The summit, 8,368 ft</p>
-<p>5 routes, 12.3 mi to 13.6 mi round trip.</p><p class="best">Best score: Route E, Diamond Lake Resort, east ridge. 12.3 mi, 3,170 ft of climb, 10 h 36 min of travel.</p>
-</a><a class="peak" href="/thielsen">
+<p class="short">Shortest winter route: Route E, Diamond Lake Resort, east ridge</p>
+<dl class="hs"><div><dt>Round trip</dt><dd>12.3 mi</dd></div><div><dt>Total ascent</dt><dd>3,170 ft</dd></div><div><dt>Estimated time, car to car</dt><dd>10 h 36 min</dd></div></dl>
+<p class="best">Least time: Route A, Three Lakes Sno-Park, southeast ridge. 12.9 mi, 2,950 ft, 10 h 34 min.</p><p class="best">Shortest spring route, after the roads open: Route F, West shore road near Thielsen View, east ridge. 7.0 mi, 3,130 ft, 7 h 09 min.</p><p class="best">7 routes, 7.0 mi to 13.6 mi round trip. Page built Dec 10, 2026.</p>
+<div class="offline" data-key="bailey" data-built="2026-12-11T04:04:15Z" data-lists="/skiroutes/offline.json /bailey/offline.json"><button type="button">Save for offline use, 9 MB</button><span role="status"></span></div>
+</article><article class="peak">
+<a class="go" href="/thielsen">
 <img src="/thielsen/all-routes.jpg" width="1291" height="1989" loading="lazy" alt="Overview map for Mount Thielsen">
 <h2>Mount Thielsen</h2>
-<p class="goal">The saddle below the pinnacle, about 9,000 ft</p>
-<p>5 routes, 6.7 mi to 16.7 mi round trip.</p><p class="best">Best score: Route B, Thielsen Sno-Park, southwest bowl. 6.7 mi, 3,330 ft of climb, 7 h 47 min of travel.</p>
-</a><a class="peak" href="/unionpeak">
-<img src="/unionpeak/all-routes.jpg" width="1291" height="1063" loading="lazy" alt="Overview map for Union Peak">
-<h2>Union Peak</h2>
-<p class="goal">The foot of the summit cone, about 7,130 ft</p>
-<p>4 routes, 7.3 mi to 17.4 mi round trip.</p><p class="best">Best score: Route B, Highway 62 pullout, direct to the northeast ridge. 7.3 mi, 930 ft of climb, 5 h 21 min of travel.</p>
-</a><a class="peak" href="/mcloughlin">
-<img src="/mcloughlin/all-routes.jpg" width="1291" height="1362" loading="lazy" alt="Overview map for Mount McLoughlin">
-<h2>Mount McLoughlin</h2>
-<p class="goal">The summit, 9,495 ft</p>
-<p>5 routes, 7.1 mi to 13.6 mi round trip.</p><p class="best">Best score: Route D, Fish Lake Sno-Park, south slope. 7.1 mi, 4,770 ft of climb, 10 h 53 min of travel.</p>
 </a>
+<p class="goal">The saddle below the pinnacle, about 9,000 ft</p>
+<p class="short">Shortest route: Route B, Thielsen Sno-Park, southwest bowl</p>
+<dl class="hs"><div><dt>Round trip</dt><dd>6.7 mi</dd></div><div><dt>Total ascent</dt><dd>3,330 ft</dd></div><div><dt>Estimated time, car to car</dt><dd>7 h 47 min</dd></div></dl>
+<p class="best">6 routes, 6.7 mi to 15.6 mi round trip. Page built Dec 10, 2026.</p>
+<div class="offline" data-key="thielsen" data-built="2026-12-11T04:03:20Z" data-lists="/skiroutes/offline.json /thielsen/offline.json"><button type="button">Save for offline use, 9 MB</button><span role="status"></span></div>
+</article><article class="peak">
+<a class="go" href="/unionpeak">
+<img src="/unionpeak/all-routes.jpg" width="1291" height="1123" loading="lazy" alt="Overview map for Union Peak">
+<h2>Union Peak</h2>
+</a>
+<p class="goal">The foot of the summit cone, about 7,130 ft</p>
+<p class="short">Shortest route: Route B, Highway 62 pullout, direct to the northeast ridge</p>
+<dl class="hs"><div><dt>Round trip</dt><dd>7.3 mi</dd></div><div><dt>Total ascent</dt><dd>930 ft</dd></div><div><dt>Estimated time, car to car</dt><dd>5 h 21 min</dd></div></dl>
+<p class="best">5 routes, 7.3 mi to 17.4 mi round trip. Page built Dec 10, 2026.</p>
+<div class="offline" data-key="unionpeak" data-built="2026-12-11T03:59:45Z" data-lists="/skiroutes/offline.json /unionpeak/offline.json"><button type="button">Save for offline use, 11 MB</button><span role="status"></span></div>
+</article><article class="peak">
+<a class="go" href="/mcloughlin">
+<img src="/mcloughlin/all-routes.jpg" width="1291" height="1529" loading="lazy" alt="Overview map for Mount McLoughlin">
+<h2>Mount McLoughlin</h2>
+</a>
+<p class="goal">The summit, 9,495 ft</p>
+<p class="short">Shortest winter route: Route F, Highway 140 near milepost 31, south slope</p>
+<dl class="hs"><div><dt>Round trip</dt><dd>6.7 mi</dd></div><div><dt>Total ascent</dt><dd>4,590 ft</dd></div><div><dt>Estimated time, car to car</dt><dd>10 h 28 min</dd></div></dl>
+<p class="best">Best score: Route D, Fish Lake Sno-Park, south slope. 7.1 mi, 4,770 ft, 10 h 53 min.</p><p class="best">Shortest spring route, after the roads open: Route H, Fourmile Lake, northeast bowl. 7.9 mi, 3,700 ft, 9 h 49 min.</p><p class="best">8 routes, 6.7 mi to 13.6 mi round trip. Page built Dec 10, 2026.</p>
+<div class="offline" data-key="mcloughlin" data-built="2026-12-11T04:04:16Z" data-lists="/skiroutes/offline.json /mcloughlin/offline.json"><button type="button">Save for offline use, 10 MB</button><span role="status"></span></div>
+</article><article class="peak">
+<a class="go" href="/brownmountain">
+<img src="/brownmountain/all-routes.jpg" width="1291" height="908" loading="lazy" alt="Overview map for Brown Mountain">
+<h2>Brown Mountain</h2>
+</a>
+<p class="goal">The summit, about 7,340 ft, on the northeast rim of the crater</p>
+<p class="short">Shortest route: Route A, Summit Sno-Park, north side direct</p>
+<dl class="hs"><div><dt>Round trip</dt><dd>5.8 mi</dd></div><div><dt>Total ascent</dt><dd>2,270 ft</dd></div><div><dt>Estimated time, car to car</dt><dd>5 h 49 min</dd></div></dl>
+<p class="best">5 routes, 5.8 mi to 14.7 mi round trip. Page built Dec 10, 2026.</p>
+<div class="offline" data-key="brownmountain" data-built="2026-12-11T04:03:18Z" data-lists="/skiroutes/offline.json /brownmountain/offline.json"><button type="button">Save for offline use, 7 MB</button><span role="status"></span></div>
+</article>
 </div>
 <h3>How to use the pages with no coverage</h3>
 <ul class="rules">
-<li>Push the save button on this page, or on one route page, while you have a connection. All 5 pages together are about 45 MB.</li>
+<li>Push the save button for your trip while you have a connection. Each button saves one route page and this page.</li>
+<li>Save the page again just before each trip. The button shows the date of the saved copy, and it tells you if the page changed after that date.</li>
+<li>The time is the travel time at our pace, with 5 minutes for each skin change. It does not include breaks.</li>
 <li>Then open the same address in the same browser. The page opens from the copy on the device.</li>
 <li>On an iPhone, Share and then Add to Home Screen puts this page on the home screen.</li>
 <li>Get the GPX files before the trip and load them into your map app. The save button keeps them, but a map app needs its own copy.</li>

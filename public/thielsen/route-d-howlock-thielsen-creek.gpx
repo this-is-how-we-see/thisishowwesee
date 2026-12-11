@@ -1,33 +1,6 @@
 <?xml version="1.0"?>
-<gpx version="1.1" creator="route-script" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Mount Thielsen Route D: Diamond Lake Resort, Thielsen Creek and the PCT</name><trkseg>
-<trkpt lat="43.176684" lon="-122.137941"></trkpt>
-<trkpt lat="43.176738" lon="-122.138049"></trkpt>
-<trkpt lat="43.177097" lon="-122.137803"></trkpt>
-<trkpt lat="43.177456" lon="-122.137556"></trkpt>
-<trkpt lat="43.177816" lon="-122.137310"></trkpt>
-<trkpt lat="43.177995" lon="-122.136817"></trkpt>
-<trkpt lat="43.178354" lon="-122.136571"></trkpt>
-<trkpt lat="43.178534" lon="-122.136571"></trkpt>
-<trkpt lat="43.178893" lon="-122.136324"></trkpt>
-<trkpt lat="43.179253" lon="-122.136078"></trkpt>
-<trkpt lat="43.179612" lon="-122.135832"></trkpt>
-<trkpt lat="43.179792" lon="-122.135585"></trkpt>
-<trkpt lat="43.179971" lon="-122.135092"></trkpt>
-<trkpt lat="43.180151" lon="-122.135092"></trkpt>
-<trkpt lat="43.180510" lon="-122.134846"></trkpt>
-<trkpt lat="43.180690" lon="-122.134846"></trkpt>
-<trkpt lat="43.180870" lon="-122.134846"></trkpt>
-<trkpt lat="43.181229" lon="-122.134600"></trkpt>
-<trkpt lat="43.181409" lon="-122.134600"></trkpt>
-<trkpt lat="43.181768" lon="-122.134353"></trkpt>
-<trkpt lat="43.181948" lon="-122.134353"></trkpt>
-<trkpt lat="43.182127" lon="-122.134353"></trkpt>
-<trkpt lat="43.182307" lon="-122.134353"></trkpt>
-<trkpt lat="43.182666" lon="-122.134107"></trkpt>
-<trkpt lat="43.182846" lon="-122.134107"></trkpt>
-<trkpt lat="43.183026" lon="-122.134107"></trkpt>
-<trkpt lat="43.183385" lon="-122.133860"></trkpt>
-<trkpt lat="43.183385" lon="-122.133614"></trkpt>
+<gpx version="1.1" creator="route-script" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Mount Thielsen Route D: Howlock Sno-Park, Thielsen Creek and the PCT</name><trkseg>
+<trkpt lat="43.183437" lon="-122.133744"></trkpt>
 <trkpt lat="43.183564" lon="-122.133368"></trkpt>
 <trkpt lat="43.183924" lon="-122.133121"></trkpt>
 <trkpt lat="43.184103" lon="-122.132875"></trkpt>
