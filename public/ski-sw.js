@@ -1,7 +1,7 @@
 // Service worker for the ski route pages only. It answers from the network first.
 // If the network does not answer, it gives the copy that the "Save for offline use" button stored.
 var CACHE = 'ski-routes-v1';
-var PATHS = ["/skiroutes", "/craterlake", "/bailey", "/thielsen", "/unionpeak", "/mcloughlin", "/brownmountain"];
+var PATHS = ["/skiroutes", "/craterlake", "/mountscott", "/bailey", "/thielsen", "/unionpeak", "/mcloughlin", "/brownmountain", "/mountashland", "/mountshasta", "/mounteddy"];
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', function (e) {
