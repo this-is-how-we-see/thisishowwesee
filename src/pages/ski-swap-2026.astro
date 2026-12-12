@@ -64,12 +64,13 @@ const asOf = new Date(`${data.as_of}T00:00:00Z`).toLocaleDateString("en-US", {
 const count = data.items.length;
 
 // The swap tag's "Dis:" field: whether the item can be discounted later in
-// the swap. null means the tag does not say; discount_note gives the reason.
+// the swap. null means the tag does not say. discount_note gives the reason
+// for an unknown, or for a "No" that does not come from a tag (store items
+// such as The Fifth Season never discount).
 const discountText = (item: Item) => {
-  if (item.discount === true) return "Yes";
-  if (item.discount === false) return "No";
   const note = (item as { discount_note?: string }).discount_note;
-  return note ? `Unknown (${note})` : "Unknown";
+  const base = item.discount === true ? "Yes" : item.discount === false ? "No" : "Unknown";
+  return note ? `${base} (${note})` : base;
 };
 const discountYes = data.items.filter((item) => item.discount === true).length;
 const discountNo = data.items.filter((item) => item.discount === false).length;
@@ -104,8 +105,7 @@ const items = [...data.items].sort((a, b) => {
         {money.format(totals.likely.sum)} ({totals.likely.count} items). Blank values are skipped.
       </p>
       <p class="swap-totals-sub">
-        Swap discount: {discountYes} tags say yes, {discountNo} say no, and
-        {count - discountYes - discountNo} do not say.
+        Swap discount: {discountYes} yes, {discountNo} no, {count - discountYes - discountNo} unknown.
       </p>
     </div>
   </header>

@@ -32,8 +32,8 @@
       "size": "182 cm",
       "bindings": "Marker iPT Lowride XL system (GripWalk)",
       "tag": "1209 (Fifth Season tag)",
-      "discount": null,
-      "discount_note": "shop tag has no discount field",
+      "discount": false,
+      "discount_note": "Fifth Season store item; stores do not discount",
       "notes": "Current model, sold as ski + binding system. Fair if edges and base are clean.",
       "photo": "photos/volkl-peregrine-82.jpg",
       "listed_minus_likely": 25
@@ -168,9 +168,9 @@
       "type": "AT boots",
       "size": "25.5",
       "bindings": "Tech inserts; 115 flex",
-      "tag": "47 (First Season tag)",
-      "discount": null,
-      "discount_note": "shop tag has no discount field",
+      "tag": "47 (Fifth Season tag)",
+      "discount": false,
+      "discount_note": "Fifth Season store item; stores do not discount",
       "notes": "Underpriced. MSRP uses the women's Vega ($699); the men's lists at $849.95. Check liner packing and sole wear.",
       "photo": "photos/la-sportiva-vega.jpg",
       "listed_minus_likely": -76
