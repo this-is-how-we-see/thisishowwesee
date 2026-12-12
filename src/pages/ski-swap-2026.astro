@@ -26,16 +26,34 @@ const signedMoney = new Intl.NumberFormat("en-US", {
 const dash = "—";
 const fmt = (value: number | null) => (value == null ? dash : money.format(value));
 
-// Totals skip blanks, and say how many items went into each one.
-function total(key: "listed" | "msrp" | "likely") {
-  const values = data.items.map((item) => item[key]).filter((v): v is number => v != null);
+// status: "sunday" = wanted, to buy Sunday at the swap discount; "open" =
+// still for sale; "purchased" = already bought. Cards are grouped in that
+// order, and each sort runs inside a group.
+type Status = "sunday" | "open" | "purchased";
+const statusOf = (item: Item) => ((item as { status?: Status }).status ?? "open") as Status;
+const groupRank: Record<Status, number> = { sunday: 0, open: 1, purchased: 2 };
+const statusLabel: Record<Status, string | null> = {
+  sunday: "Buy Sunday at the discount",
+  open: null,
+  purchased: "Purchased",
+};
+
+// Totals skip blanks, and say how many items went into each one. The main
+// totals cover the items not yet bought (Sunday list and still for sale).
+function total(list: Item[], key: "listed" | "msrp" | "likely") {
+  const values = list.map((item) => item[key]).filter((v): v is number => v != null);
   return { sum: values.reduce((a, b) => a + b, 0), count: values.length };
 }
+const forSale = data.items.filter((item) => statusOf(item) !== "purchased");
+const sundayItems = data.items.filter((item) => statusOf(item) === "sunday");
+const purchasedItems = data.items.filter((item) => statusOf(item) === "purchased");
 const totals = {
-  listed: total("listed"),
-  msrp: total("msrp"),
-  likely: total("likely"),
+  listed: total(forSale, "listed"),
+  msrp: total(forSale, "msrp"),
+  likely: total(forSale, "likely"),
 };
+const sundayListed = total(sundayItems, "listed");
+const purchasedListed = total(purchasedItems, "listed");
 
 // Listed vs likely: below likely is a good deal (green). Anything else is red:
 // up to $100 over is "About right", more than $100 over is "Priced high".
@@ -80,6 +98,9 @@ const discountNo = data.items.filter((item) => item.discount === false).length;
 // stable). The "Price: high to low" button re-sorts in the browser, from the
 // data attributes on each card.
 const items = [...data.items].sort((a, b) => {
+  const ga = groupRank[statusOf(a)];
+  const gb = groupRank[statusOf(b)];
+  if (ga !== gb) return ga - gb;
   const da = a.listed_minus_likely;
   const db = b.listed_minus_likely;
   if (da === db) return 0;
@@ -100,9 +121,14 @@ const items = [...data.items].sort((a, b) => {
       <h1>{data.title}</h1>
       <p>{data.disclaimer}</p>
       <p class="swap-totals">
-        Totals for {count} items: listed {money.format(totals.listed.sum)} ({totals.listed.count} items),
+        Totals for the {forSale.length} items not yet bought: listed {money.format(totals.listed.sum)} ({totals.listed.count} items),
         MSRP {money.format(totals.msrp.sum)} ({totals.msrp.count} items), likely
         {money.format(totals.likely.sum)} ({totals.likely.count} items). Blank values are skipped.
+      </p>
+      <p class="swap-totals-sub">
+        Sunday list: {sundayItems.length} items, {money.format(sundayListed.sum)} listed
+        ({sundayListed.count} with a price). Purchased: {purchasedItems.length} items,
+        {money.format(purchasedListed.sum)} at the listed price.
       </p>
       <p class="swap-totals-sub">
         Swap discount: {discountYes} yes, {discountNo} no, {count - discountYes - discountNo} unknown.
@@ -129,9 +155,10 @@ const items = [...data.items].sort((a, b) => {
             const src = photoSrc(item);
             return (
               <li
-                class="swap-card"
+                class:list={["swap-card", `is-${statusOf(item)}`]}
                 id={item.slug}
                 data-index={index}
+                data-group={groupRank[statusOf(item)]}
                 data-diff={item.listed_minus_likely ?? ""}
                 data-listed={item.listed ?? ""}
               >
@@ -143,6 +170,9 @@ const items = [...data.items].sort((a, b) => {
                   )}
                 </div>
                 <div class="swap-body">
+                  {statusLabel[statusOf(item)] && (
+                    <p class="swap-status">{statusLabel[statusOf(item)]}</p>
+                  )}
                   <h2>
                     {item.make} {item.model}
                   </h2>
@@ -202,6 +232,8 @@ const items = [...data.items].sort((a, b) => {
     // The build already rendered this order; data-index restores it.
     deal: (a, b) => num(a, "index")! - num(b, "index")!,
     price: (a, b) => {
+      const group = num(a, "group")! - num(b, "group")!;
+      if (group !== 0) return group;
       const pa = num(a, "listed");
       const pb = num(b, "listed");
       if (pa === pb) return num(a, "index")! - num(b, "index")!;
@@ -276,6 +308,31 @@ const items = [...data.items].sort((a, b) => {
     padding-top: 1rem;
     position: relative;
     z-index: 1;
+  }
+
+  /* Sunday items get the accent; purchased items fade back. */
+  .swap-status {
+    display: inline-block;
+    margin: 0 0 0.5rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .swap-card.is-sunday .swap-status {
+    background: var(--spectral);
+    color: #07090c;
+  }
+
+  .swap-card.is-purchased .swap-status {
+    border: 1px solid currentColor;
+  }
+
+  .swap-card.is-purchased {
+    opacity: 0.55;
   }
 
   .swap-totals-sub {
