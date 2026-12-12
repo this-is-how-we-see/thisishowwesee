@@ -63,6 +63,17 @@ const asOf = new Date(`${data.as_of}T00:00:00Z`).toLocaleDateString("en-US", {
 
 const count = data.items.length;
 
+// The swap tag's "Dis:" field: whether the item can be discounted later in
+// the swap. null means the tag does not say; discount_note gives the reason.
+const discountText = (item: Item) => {
+  if (item.discount === true) return "Yes";
+  if (item.discount === false) return "No";
+  const note = (item as { discount_note?: string }).discount_note;
+  return note ? `Unknown (${note})` : "Unknown";
+};
+const discountYes = data.items.filter((item) => item.discount === true).length;
+const discountNo = data.items.filter((item) => item.discount === false).length;
+
 // Default order: best deal first, by listed minus likely, lowest first. Items
 // with no listed price go last. Ties keep their items.json order (sort is
 // stable). The "Price: high to low" button re-sorts in the browser, from the
@@ -91,6 +102,10 @@ const items = [...data.items].sort((a, b) => {
         Totals for {count} items: listed {money.format(totals.listed.sum)} ({totals.listed.count} items),
         MSRP {money.format(totals.msrp.sum)} ({totals.msrp.count} items), likely
         {money.format(totals.likely.sum)} ({totals.likely.count} items). Blank values are skipped.
+      </p>
+      <p class="swap-totals-sub">
+        Swap discount: {discountYes} tags say yes, {discountNo} say no, and
+        {count - discountYes - discountNo} do not say.
       </p>
     </div>
   </header>
@@ -157,6 +172,8 @@ const items = [...data.items].sort((a, b) => {
                     <dd>{item.bindings}</dd>
                     <dt>Swap tag #</dt>
                     <dd>{item.tag}</dd>
+                    <dt>Swap discount</dt>
+                    <dd class:list={{ "swap-discount-yes": item.discount === true }}>{discountText(item)}</dd>
                   </dl>
 
                   <p class="swap-notes">{item.notes}</p>
@@ -259,6 +276,17 @@ const items = [...data.items].sort((a, b) => {
     padding-top: 1rem;
     position: relative;
     z-index: 1;
+  }
+
+  .swap-totals-sub {
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* A "Yes" can still drop in price, so it gets the site accent. */
+  .swap-discount-yes {
+    color: var(--cyan);
   }
 
   .swap-card {
