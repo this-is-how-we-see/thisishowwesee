@@ -136,6 +136,34 @@ const items = [...data.items].sort((a, b) => {
     </div>
   </header>
 
+  {
+    data.kids_needs && (
+      <section class="section tight" aria-labelledby="kids-needs">
+        <div class="container">
+          <h2 id="kids-needs" class="kids-heading">{data.kids_needs.heading}</h2>
+          <p class="kids-summary">{data.kids_needs.summary}</p>
+          <ul class="kids-grid">
+            {data.kids_needs.kids.map((kid) => (
+              <li class="kids-card">
+                <h3>
+                  {kid.name} <span class="kids-age">({kid.age})</span>
+                </h3>
+                <ul class="kids-needs">
+                  {kid.needs.map((need) => (
+                    <li>{need}</li>
+                  ))}
+                </ul>
+                <p class="kids-sizes">
+                  <strong>Sizes for reference:</strong> {kid.sizes}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
   <section class="section tight">
     <div class="container">
       {/* Hidden until the script runs, so it never shows as a dead control. */}
@@ -339,6 +367,57 @@ const items = [...data.items].sort((a, b) => {
     margin-top: 0.5rem;
     position: relative;
     z-index: 1;
+  }
+
+  /* The boys' shopping list sits above the item cards. */
+  .kids-heading {
+    margin: 0 0 0.5rem;
+  }
+
+  .kids-summary {
+    margin: 0 0 1rem;
+  }
+
+  .kids-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 700px) {
+    .kids-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .kids-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+  }
+
+  .kids-card h3 {
+    margin: 0 0 0.5rem;
+  }
+
+  .kids-age {
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .kids-needs {
+    margin: 0 0 0.75rem;
+    padding-left: 1.1rem;
+  }
+
+  .kids-sizes {
+    font-size: 0.875rem;
+    margin: 0;
+    opacity: 0.8;
   }
 
   /* A "Yes" can still drop in price, so it gets the site accent. */

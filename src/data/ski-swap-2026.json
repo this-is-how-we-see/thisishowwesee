@@ -386,5 +386,42 @@
       "status": "sunday",
       "discount_note": "tag not in photo"
     }
-  ]
+  ],
+  "kids_needs": {
+    "heading": "What the boys need",
+    "summary": "Ski jackets and pants for Parker and Miles, plus gloves with lanyards and goggles for all three boys.",
+    "kids": [
+      {
+        "name": "Breck",
+        "age": 12,
+        "needs": [
+          "Gloves with lanyards: adult size",
+          "Goggles: adult size"
+        ],
+        "sizes": "Men's shoe 9, adult M/L shirts, waist 32"
+      },
+      {
+        "name": "Parker",
+        "age": 11,
+        "needs": [
+          "Ski jacket: child M/L",
+          "Ski pants: child M or 11/12",
+          "Gloves with lanyards: youth/child L",
+          "Goggles: youth size"
+        ],
+        "sizes": "Child M/L shirts, child M or 11/12 pants, children's shoe 6.5"
+      },
+      {
+        "name": "Miles",
+        "age": 8,
+        "needs": [
+          "Ski jacket: child S/M",
+          "Ski pants: size 7/8",
+          "Gloves with lanyards: child size",
+          "Goggles: child size"
+        ],
+        "sizes": "Child S/M shirts, pants 7/8, children's shoe 3"
+      }
+    ]
+  }
 }
